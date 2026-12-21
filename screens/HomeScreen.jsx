@@ -1,9 +1,10 @@
 import { View, Text } from 'react-native';
 
-const HomeScreen = () => {
+const HomeScreen = (props) => {
   return (
     <View>
       <Text>Home</Text>
+        <Text>عدد المساقات: {props.courses.length}</Text>
     </View>
   );
 };
