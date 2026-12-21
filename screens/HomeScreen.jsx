@@ -1,3 +1,4 @@
+import GpaBox from '../components/GpaBox';
 import { useNavigation } from '@react-navigation/native';
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 
@@ -5,13 +6,16 @@ const HomeScreen = (props) => {
   const nav = useNavigation();
   const courses = props.courses || [];
 
-  // كل فصل مرة وحدة بس، حتى لو فيه أكثر من مساق
   const semesters = [...new Set(courses.map((c) => c.semester))];
+  const totalCredits = courses.reduce((sum, c) => sum + c.credits, 0);
+  const totalPoints = courses.reduce((sum, c) => sum + c.grade * c.credits, 0);
+  const gpa = totalCredits > 0 ? totalPoints / totalCredits : 0;
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>GPA Planner</Text>
       <Text>عدد المساقات: {courses.length}</Text>
+      <GpaBox gpa={gpa} totalCredits={totalCredits} />
 
       <Pressable style={styles.button} onPress={() => nav.navigate('AddCourse')}>
         <Text style={styles.buttonText}>إضافة مساق</Text>
