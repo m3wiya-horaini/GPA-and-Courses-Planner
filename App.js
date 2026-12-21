@@ -31,19 +31,21 @@ export default function App() {
   const onAddCourse = (course) => saveCourses([...courses, course]);
   const onDeleteCourse = (id) => saveCourses(courses.filter((c) => c.id !== id));
   return (
-  <Stack.Navigator initialRouteName="Home">
-    <Stack.Screen name="Home">
-      {(props) => <HomeScreen {...props} courses={courses} />}
-    </Stack.Screen>
-    <Stack.Screen name="CoursesList">
-      {(props) => <CoursesListScreen {...props} courses={courses} loading={loading} />}
-    </Stack.Screen>
-    <Stack.Screen name="AddCourse">
-      {(props) => <AddCourseScreen {...props} onAddCourse={onAddCourse} />}
-    </Stack.Screen>
-    <Stack.Screen name="CourseDetails">
-      {(props) => <CourseDetailsScreen {...props} courses={courses} onDeleteCourse={onDeleteCourse} />}
-    </Stack.Screen>
-  </Stack.Navigator>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Home">
+        <Stack.Screen name="Home">
+          {(props) => <HomeScreen {...props} courses={courses} />}
+        </Stack.Screen>
+        <Stack.Screen name="CoursesList">
+          {(props) => <CoursesListScreen {...props} courses={courses} loading={loading} />}
+        </Stack.Screen>
+        <Stack.Screen name="AddCourse">
+          {(props) => <AddCourseScreen {...props} onAddCourse={onAddCourse} />}
+        </Stack.Screen>
+        <Stack.Screen name="CourseDetails">
+          {(props) => <CourseDetailsScreen {...props} courses={courses} onDeleteCourse={onDeleteCourse} />}
+        </Stack.Screen>
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
