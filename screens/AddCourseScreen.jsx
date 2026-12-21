@@ -35,6 +35,9 @@ const AddCourseScreen = (props) => {
     if (data.grade === '' || isNaN(grade) || grade < 0 || grade > 100) {
       newErrors.grade = 'العلامة من 0 إلى 100';
     }
+    if (!data.semester.trim()) {
+      newErrors.semester = 'الفصل مطلوب';
+    }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -48,6 +51,9 @@ const AddCourseScreen = (props) => {
     props.onAddCourse({
       ...data,
       id: Date.now().toString(),
+      name: data.name.trim(),
+      code: data.code.trim(),
+      semester: data.semester.trim(),
       credits: Number(data.credits),
       grade: Number(data.grade)
     });
@@ -109,6 +115,7 @@ const AddCourseScreen = (props) => {
         value={data.semester}
         onChangeText={(val) => handleDataChange(val, 'semester')}
       />
+      {errors.semester ? <Text style={[styles.error, { color: theme.error }]}>{errors.semester}</Text> : null}
 
       <Pressable style={[styles.button, { backgroundColor: theme.primary }]} onPress={handleSubmit}>
         <Text style={[styles.buttonText, { color: theme.card }]}>حفظ المساق</Text>
