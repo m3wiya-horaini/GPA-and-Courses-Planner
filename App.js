@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { StatusBar } from 'expo-status-bar';
 
 import HomeScreen from './screens/HomeScreen';
 import CoursesListScreen from './screens/CoursesListScreen';
@@ -49,8 +50,9 @@ export default function App() {
   const onAddCourse = (course) => saveCourses([...courses, course]);
   const onDeleteCourse = (id) => saveCourses(courses.filter((c) => c.id !== id));
 
-  return (
+    return (
     <NavigationContainer>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       <Stack.Navigator
         initialRouteName="Home"
         screenOptions={{
@@ -59,16 +61,16 @@ export default function App() {
           headerRight: () => <ThemeToggle isDark={isDark} theme={theme} onToggle={toggleTheme} />
         }}
       >
-        <Stack.Screen name="Home">
+        <Stack.Screen name="Home" options={{ title: 'الرئيسية' }}>
           {(props) => <HomeScreen {...props} theme={theme} courses={courses} />}
         </Stack.Screen>
-        <Stack.Screen name="CoursesList">
+        <Stack.Screen name="CoursesList" options={{ title: 'المساقات' }}>
           {(props) => <CoursesListScreen {...props} theme={theme} courses={courses} loading={loading} />}
         </Stack.Screen>
-        <Stack.Screen name="AddCourse">
+        <Stack.Screen name="AddCourse" options={{ title: 'إضافة مساق' }}>
           {(props) => <AddCourseScreen {...props} theme={theme} onAddCourse={onAddCourse} />}
         </Stack.Screen>
-        <Stack.Screen name="CourseDetails">
+        <Stack.Screen name="CourseDetails" options={{ title: 'تفاصيل المساق' }}>
           {(props) => <CourseDetailsScreen {...props} theme={theme} courses={courses} onDeleteCourse={onDeleteCourse} />}
         </Stack.Screen>
       </Stack.Navigator>
