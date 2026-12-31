@@ -68,7 +68,7 @@ const AddCourseScreen = (props) => {
     >
       <Text style={[styles.label, { color: theme.text }]}>اسم المساق</Text>
       <TextInput
-        style={[styles.input, { backgroundColor: theme.card, color: theme.text }]}
+        style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.muted }]}
         placeholder="Mobile Programming"
         placeholderTextColor={theme.muted}
         value={data.name}
@@ -78,7 +78,7 @@ const AddCourseScreen = (props) => {
 
       <Text style={[styles.label, { color: theme.text }]}>رمز المساق</Text>
       <TextInput
-        style={[styles.input, { backgroundColor: theme.card, color: theme.text }]}
+        style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.muted }]}
         placeholder="T1309"
         placeholderTextColor={theme.muted}
         value={data.code}
@@ -87,7 +87,7 @@ const AddCourseScreen = (props) => {
 
       <Text style={[styles.label, { color: theme.text }]}>الساعات</Text>
       <TextInput
-        style={[styles.input, { backgroundColor: theme.card, color: theme.text }]}
+        style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.muted }]}
         placeholder="3"
         placeholderTextColor={theme.muted}
         keyboardType="numeric"
@@ -98,7 +98,7 @@ const AddCourseScreen = (props) => {
 
       <Text style={[styles.label, { color: theme.text }]}>العلامة</Text>
       <TextInput
-        style={[styles.input, { backgroundColor: theme.card, color: theme.text }]}
+        style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.muted }]}
         placeholder="88"
         placeholderTextColor={theme.muted}
         keyboardType="numeric"
@@ -109,7 +109,7 @@ const AddCourseScreen = (props) => {
 
       <Text style={[styles.label, { color: theme.text }]}>الفصل</Text>
       <TextInput
-        style={[styles.input, { backgroundColor: theme.card, color: theme.text }]}
+        style={[styles.input, { backgroundColor: theme.card, color: theme.text, borderColor: theme.muted }]}
         placeholder="2026-1"
         placeholderTextColor={theme.muted}
         value={data.semester}
