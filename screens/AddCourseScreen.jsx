@@ -16,7 +16,7 @@ const AddCourseScreen = (props) => {
 
   const [errors, setErrors] = useState({});
 
-  // one function for all fields
+  
   const handleDataChange = (value, field) => {
     setData({ ...data, [field]: value });
   };
@@ -29,7 +29,7 @@ const AddCourseScreen = (props) => {
     if (!data.name.trim()) {
       newErrors.name = 'اسم المساق مطلوب';
     }
-    if (data.credits === '' || credits < 1 || credits > 4) {
+    if (data.credits === '' || isNaN(credits) || credits < 1 || credits > 4) {
       newErrors.credits = 'الساعات من 1 إلى 4';
     }
     if (data.grade === '' || isNaN(grade) || grade < 0 || grade > 100) {
