@@ -32,7 +32,7 @@ export default function App() {
       const saved = await AsyncStorage.getItem('theme');
       setIsDark(saved === 'dark');
     };
-    loadTheme();
+    loadTheme().catch((error) => console.warn('Could not load theme', error));
   }, []);
 
   const toggleTheme = async () => {
