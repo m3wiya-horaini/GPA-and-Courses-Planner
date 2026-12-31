@@ -7,12 +7,16 @@ import HomeScreen from './screens/HomeScreen';
 import CoursesListScreen from './screens/CoursesListScreen';
 import AddCourseScreen from './screens/AddCourseScreen';
 import CourseDetailsScreen from './screens/CourseDetailsScreen';
+import ThemeToggle from './components/ThemeToggle';
+import { lightTheme, darkTheme } from './theme';
 
 const Stack = createStackNavigator();
 
 export default function App() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isDark, setIsDark] = useState(false);
+  const theme = isDark ? darkTheme : lightTheme;
 
   useEffect(() => {
     const loadCourses = async () => {
@@ -23,6 +27,20 @@ export default function App() {
     loadCourses();
   }, []);
 
+  useEffect(() => {
+    const loadTheme = async () => {
+      const saved = await AsyncStorage.getItem('theme');
+      setIsDark(saved === 'dark');
+    };
+    loadTheme().catch((error) => console.warn('Could not load theme', error));
+  }, []);
+
+  const toggleTheme = async () => {
+    const newIsDark = !isDark;
+    setIsDark(newIsDark);
+    await AsyncStorage.setItem('theme', newIsDark ? 'dark' : 'light');
+  };
+
   const saveCourses = async (newCourses) => {
     setCourses(newCourses);
     await AsyncStorage.setItem('courses', JSON.stringify(newCourses));
@@ -30,20 +48,28 @@ export default function App() {
 
   const onAddCourse = (course) => saveCourses([...courses, course]);
   const onDeleteCourse = (id) => saveCourses(courses.filter((c) => c.id !== id));
+
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Home">
+      <Stack.Navigator
+        initialRouteName="Home"
+        screenOptions={{
+          headerStyle: { backgroundColor: theme.card },
+          headerTintColor: theme.text,
+          headerRight: () => <ThemeToggle isDark={isDark} theme={theme} onToggle={toggleTheme} />
+        }}
+      >
         <Stack.Screen name="Home">
-          {(props) => <HomeScreen {...props} courses={courses} />}
+          {(props) => <HomeScreen {...props} theme={theme} courses={courses} />}
         </Stack.Screen>
         <Stack.Screen name="CoursesList">
-          {(props) => <CoursesListScreen {...props} courses={courses} loading={loading} />}
+          {(props) => <CoursesListScreen {...props} theme={theme} courses={courses} loading={loading} />}
         </Stack.Screen>
         <Stack.Screen name="AddCourse">
-          {(props) => <AddCourseScreen {...props} onAddCourse={onAddCourse} />}
+          {(props) => <AddCourseScreen {...props} theme={theme} onAddCourse={onAddCourse} />}
         </Stack.Screen>
         <Stack.Screen name="CourseDetails">
-          {(props) => <CourseDetailsScreen {...props} courses={courses} onDeleteCourse={onDeleteCourse} />}
+          {(props) => <CourseDetailsScreen {...props} theme={theme} courses={courses} onDeleteCourse={onDeleteCourse} />}
         </Stack.Screen>
       </Stack.Navigator>
     </NavigationContainer>
