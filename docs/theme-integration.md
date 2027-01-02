@@ -1,5 +1,7 @@
 # ربط الثيم في App.js (لمعاوية)
 
+> **الحالة (2027-01-02):** تم. معاوية أضاف التعديل إلى `App.js`، ولا حاجة لتطبيقه مرة أخرى.
+
 `App.js` عند معاوية، لذلك لم يُعدَّل في هذا الفرع. هذا هو التعديل المطلوب لتشغيل زر Dark / Light في الهيدر وحفظ الاختيار في AsyncStorage تحت المفتاح `theme`:
 
 ```diff
@@ -78,11 +80,10 @@
 
 ## نتيجة مراجعة ألوان الشاشات (المهمة 7)
 
-| الملف | النتيجة |
-|---|---|
-| `CoursesListScreen`, `EmptyState`, `ThemeToggle`, `CourseCard`, `CourseDetailsScreen` | الألوان من `theme` |
-| `AddCourseScreen` (قيس) | الألوان من `theme`، لكن `input` له `borderWidth` بدون `borderColor`. المقترح: `borderColor: theme.muted` |
-| `HomeScreen` (معاوية) | ألوان ثابتة: `#7657E8` و `#FFFFFF` و `#EEEAFB`، ولا يستعمل `theme` |
-| `GpaBox` (معاوية) | ألوان ثابتة: `#35275F` و `#D4CDEB` و `#FFFFFF`، ولا يستقبل `theme` |
+المراجعة الأخيرة على `main` بتاريخ 2027-01-02: كل الشاشات والمكوّنات تأخذ ألوانها من `theme`، ولا توجد ألوان ثابتة خارج `theme.js`.
 
-إلى أن يُعدَّل `HomeScreen` و `GpaBox` لن تتغير ألوان الشاشة الرئيسية في الوضع الداكن.
+| الملف | ما كان ناقصاً | الحالة |
+|---|---|---|
+| `HomeScreen` و `GpaBox` (معاوية) | ألوان ثابتة | تم |
+| `AddCourseScreen` (قيس) | `borderColor` للحقول | تم |
+| `CoursesListScreen` و `EmptyState` و `ThemeToggle` و `CourseCard` و `CourseDetailsScreen` | لا شيء | تم |
